@@ -4,6 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import Button from "@/components/ui/Button.astro";
 import DemoShowcase from "@/components/DemoShowcase.astro";
 import { site } from "@/config/site";
+import { metierPages } from "@/config/local-pages";
 import { formatPhone, toNumber } from "@/utils/format";
 
 const { hero, services, process, whyUs, areas, faq, cta } = site.home;
@@ -16,7 +17,7 @@ const heroVideo: { webm?: string; mp4?: string } | null =
   site.heroVideo.webm || site.heroVideo.mp4 ? site.heroVideo : null;
 
 const metadata = {
-  title: "Site internet pour artisans et TPE | OcciCode",
+  title: "Création de site internet artisan Hérault | OcciCode",
   faq: faq.items.map(({ question, answer }) => ({ question, answer })),
   services: packages.map((service) => ({
     name: service.name,
@@ -306,21 +307,60 @@ const metadata = {
 
           <ul
             class="flex flex-wrap gap-3 pt-8"
-            aria-label="Villes d'intervention, chaque ville mène à sa page Wikipédia"
+            aria-label="Villes d'intervention, chaque ville mène à sa page locale"
           >
             {areas.cities.map((city) => (
               <li>
                 <a
-                  href={city.wikipedia}
-                  target="_blank"
-                  rel="noopener"
+                  href={city.href}
                   class="inline-flex min-h-11 items-center rounded-full border border-border bg-muted/60 px-4 text-sm text-foreground underline-offset-4 transition-colors hover:bg-muted hover:underline"
+                  title={`Création de site internet à ${city.name}`}
                 >
                   {city.name}
                 </a>
               </li>
             ))}
           </ul>
+
+          <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <a
+              href="/creation-site-internet/herault"
+              class="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
+              title="Création de site internet dans l'Hérault"
+            >
+              Création de site internet dans l'Hérault
+            </a>
+            <a
+              href="/creation-site-internet/occitanie"
+              class="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
+              title="Création de site internet en Occitanie"
+            >
+              en Occitanie
+            </a>
+            <a
+              href="/creation-site-internet"
+              class="text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+              title="Voir toutes les pages locales"
+            >
+              Toutes les pages locales
+            </a>
+          </div>
+
+          <p class="mt-6 text-sm text-muted-foreground">
+            Sites pour{" "}
+            {metierPages.map((metier, index) => (
+              <>
+                <a
+                  href={`/site-internet-artisan/${metier.slug}`}
+                  class="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
+                  title={metier.linkLabel}
+                >
+                  {metier.plural}
+                </a>
+                {index < metierPages.length - 1 ? ", " : "."}
+              </>
+            ))}
+          </p>
         </div>
 
         <img

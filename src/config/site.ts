@@ -1,7 +1,6 @@
 export const site = {
   name: "OcciCode",
-  title:
-    "Création de site internet pour artisans et TPE en Occitanie | OcciCode",
+  title: "Création de site internet artisan Hérault | OcciCode",
   description:
     "Création de site internet pour artisans et TPE en Hérault et Occitanie. Développeur indépendant à Péret : site rapide, bien référencé, dès 890 €.",
   ogDescription:
@@ -202,39 +201,52 @@ export const site = {
       title:
         "Des sites conçus pour les entreprises de l'Hérault et d'Occitanie",
       subtitle:
-        "Que vous soyez artisan à Béziers, commerçant à Pézenas ou indépendant à Montpellier, je me déplace pour vous rencontrer. Hors Occitanie, nous travaillons à distance, par visio et par téléphone.",
+        "Que vous soyez artisan à Béziers, commerçant à Pézenas, restaurateur à Sète ou indépendant à Montpellier, je me déplace pour vous rencontrer. Hors Occitanie, nous travaillons à distance, par visio et par téléphone.",
       cities: [
         {
           name: "Péret",
+          href: "/creation-site-internet/peret",
           wikipedia: "https://fr.wikipedia.org/wiki/P%C3%A9ret",
         },
         {
           name: "Béziers",
+          href: "/creation-site-internet/beziers",
           wikipedia: "https://fr.wikipedia.org/wiki/B%C3%A9ziers",
         },
         {
           name: "Pézenas",
+          href: "/creation-site-internet/pezenas",
           wikipedia: "https://fr.wikipedia.org/wiki/P%C3%A9zenas",
         },
         {
           name: "Clermont-l'Hérault",
+          href: "/creation-site-internet/clermont-l-herault",
           wikipedia: "https://fr.wikipedia.org/wiki/Clermont-l%27H%C3%A9rault",
         },
         {
           name: "Montpellier",
+          href: "/creation-site-internet/montpellier",
           wikipedia: "https://fr.wikipedia.org/wiki/Montpellier",
         },
         {
-          name: "Agde",
-          wikipedia: "https://fr.wikipedia.org/wiki/Agde",
-        },
-        {
           name: "Sète",
+          href: "/creation-site-internet/sete",
           wikipedia: "https://fr.wikipedia.org/wiki/S%C3%A8te",
         },
         {
+          name: "Agde",
+          href: "/creation-site-internet/agde",
+          wikipedia: "https://fr.wikipedia.org/wiki/Agde",
+        },
+        {
           name: "Lodève",
+          href: "/creation-site-internet/lodeve",
           wikipedia: "https://fr.wikipedia.org/wiki/Lod%C3%A8ve",
+        },
+        {
+          name: "Gignac",
+          href: "/creation-site-internet/gignac",
+          wikipedia: "https://fr.wikipedia.org/wiki/Gignac_(H%C3%A9rault)",
         },
       ],
     },

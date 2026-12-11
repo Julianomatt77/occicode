@@ -1,0 +1,97 @@
+---
+import { Icon } from "astro-icon/components";
+import Layout from "@/layouts/Layout.astro";
+import Headline from "@/components/ui/Headline.astro";
+import { site } from "@/config/site";
+import { metierPages } from "@/config/local-pages";
+
+const metadata = {
+  title: "Création de sites internet pour artisans | OcciCode",
+  description:
+    "Sites internet pour paysagiste, menuisier, restaurant, plombier et maçon. Des pages pensées pour les besoins de chaque métier, en Occitanie.",
+  pageType: "CollectionPage" as const,
+  breadcrumbs: [
+    { name: "Sites internet pour artisans", path: "/site-internet-artisan" },
+  ],
+  extra: [
+    {
+      "@type": "ItemList",
+      itemListElement: metierPages.map((metier, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: metier.linkLabel,
+        url: `${site.canonical}/site-internet-artisan/${metier.slug}`,
+      })),
+    },
+  ],
+};
+---
+
+<Layout {...metadata}>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
+    <nav aria-label="Fil d'Ariane" class="mb-8 text-sm text-muted-foreground">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a
+            href="/"
+            class="hover:text-primary hover:underline"
+            title="Accueil OcciCode"
+          >
+            Accueil
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-foreground">
+          Sites internet pour artisans
+        </li>
+      </ol>
+    </nav>
+
+    <Headline
+      tagline="Pages métiers"
+      title="Sites internet pour artisans"
+      subtitle="Chaque métier a ses clients, ses urgences et ses façons de présenter le travail. Ces pages détaillent ce qu'un site doit montrer pour un paysagiste, un menuisier, un restaurateur, un plombier ou un maçon."
+      titleAs="h1"
+    />
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {metierPages.map((metier) => (
+        <a
+          href={`/site-internet-artisan/${metier.slug}`}
+          class="group flex min-h-11 flex-col rounded-3xl border border-border bg-muted/60 p-6 transition-colors hover:border-primary/40 hover:bg-muted"
+          title={metier.linkLabel}
+        >
+          <h2 class="text-lg font-bold text-foreground group-hover:text-primary">
+            {metier.h1}
+          </h2>
+          <p class="mt-2 text-sm text-muted-foreground">{metier.tagline}</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+            Voir la page
+            <Icon name="mdi:arrow-right" class="h-4 w-4" aria-hidden="true" />
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <section
+      class="mt-12 rounded-3xl border border-border bg-muted/60 p-6 md:p-8"
+      aria-labelledby="lien-zones-index"
+    >
+      <h2 id="lien-zones-index" class="text-xl font-bold text-foreground">
+        Vous cherchez une page par ville ?
+      </h2>
+      <p class="mt-2 text-sm text-muted-foreground">
+        Les pages locales présentent le contexte de chaque commune, de l'Hérault
+        et de l'Occitanie.
+      </p>
+      <a
+        href="/creation-site-internet"
+        class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        title="Voir les pages de création de site internet par ville"
+      >
+        Voir les pages locales
+        <Icon name="mdi:arrow-right" class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </section>
+  </section>
+</Layout>

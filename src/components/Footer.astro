@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { site } from "@/config/site";
+import { metierPages } from "@/config/local-pages";
 import { formatPhone } from "@/utils/format";
 
 const navLinks = site.navLinks;
@@ -113,6 +114,38 @@ const socialLinks = [
           {site.city} ({site.postalCode}), {site.region}
         </li>
       </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-border">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <nav aria-label="Pages métiers">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-foreground">
+          Sites internet par métier
+        </h2>
+        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          {metierPages.map((metier) => (
+            <li>
+              <a
+                href={`/site-internet-artisan/${metier.slug}`}
+                class="inline-flex min-h-11 items-center transition-colors hover:text-primary"
+                title={metier.linkLabel}
+              >
+                {metier.linkLabel}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href="/site-internet-artisan"
+              class="inline-flex min-h-11 items-center transition-colors hover:text-primary"
+              title="Voir toutes les pages métiers"
+            >
+              Toutes les pages métiers
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </div>
 
