@@ -1,0 +1,265 @@
+---
+import { Icon } from "astro-icon/components";
+import Layout from "@/layouts/Layout.astro";
+import Headline from "@/components/ui/Headline.astro";
+import Button from "@/components/ui/Button.astro";
+import { site } from "@/config/site";
+import { metierPages, zonePages, getZoneByName } from "@/config/local-pages";
+import type { ZonePage } from "@/config/local-pages";
+import { formatPhone } from "@/utils/format";
+
+interface Props {
+  zone: ZonePage;
+}
+
+export function getStaticPaths() {
+  return zonePages.map((zone) => ({
+    params: { zone: zone.slug },
+    props: { zone },
+  }));
+}
+
+const { zone } = Astro.props;
+const phoneDisplay = formatPhone(site.telephone);
+const relatedZones = zonePages.filter((item) => item.slug !== zone.slug);
+const nearby = zone.nearby ?? [];
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Les noms de communes qui ont une page deviennent des liens, les autres
+// restent en texte simple. La ponctuation est construite ici pour éviter les
+// espaces parasites laissés par le rendu du template.
+const nearbyHtml = nearby
+  .map((place, index) => {
+    const linkedZone = getZoneByName(place);
+    const separator = index < nearby.length - 1 ? ", " : ".";
+    const label = escapeHtml(place);
+    if (!linkedZone) return `${label}${separator}`;
+    return `<a href="/creation-site-internet/${linkedZone.slug}" class="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline" title="${escapeHtml(linkedZone.linkLabel)}">${label}</a>${separator}`;
+  })
+  .join("");
+
+const metadata = {
+  title: zone.title,
+  description: zone.description,
+  pageType: "WebPage" as const,
+  breadcrumbs: [
+    { name: "Création de site internet", path: "/creation-site-internet" },
+    { name: zone.name, path: `/creation-site-internet/${zone.slug}` },
+  ],
+  faq: zone.faq.map(({ question, answer }) => ({ question, answer })),
+  services: [
+    {
+      name: zone.h1,
+      description: zone.description,
+      serviceType: "Création de site internet",
+    },
+  ],
+};
+---
+
+<Layout {...metadata}>
+  <article class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
+    <nav aria-label="Fil d'Ariane" class="mb-8 text-sm text-muted-foreground">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a
+            href="/"
+            class="hover:text-primary hover:underline"
+            title="Accueil OcciCode"
+          >
+            Accueil
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/creation-site-internet"
+            class="hover:text-primary hover:underline"
+            title="Toutes les pages locales"
+          >
+            Création de site internet
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-foreground">
+          {zone.name}
+        </li>
+      </ol>
+    </nav>
+
+    <Headline
+      tagline={zone.tagline}
+      title={zone.h1}
+      subtitle={zone.intro[0]}
+      titleAs="h1"
+      classes={{ container: "max-w-4xl" }}
+    />
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-12">
+      <div class="glass-strong space-y-5 rounded-3xl p-6 text-muted-foreground md:p-10">
+        {zone.intro.slice(1).map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+
+        {zone.context.map((section) => (
+          <section class="space-y-4 border-t border-border pt-6">
+            <h2 class="text-xl font-bold text-foreground md:text-2xl">
+              {section.title}
+            </h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <aside class="space-y-6">
+        <div class="glass-strong rounded-3xl p-6 md:p-8">
+          <h2 class="text-lg font-bold text-foreground">
+            Parlons de votre projet
+          </h2>
+          <p class="mt-2 text-sm text-muted-foreground">
+            Décrivez-moi votre activité et vos besoins. Je vous réponds sous 48
+            h, sans engagement.
+          </p>
+          <div class="mt-5 flex flex-col gap-3">
+            <Button
+              href="/contact"
+              variant="primary"
+              size="md"
+              class="w-full"
+              title="Demander un devis gratuit pour votre site"
+              aria-label="Demander un devis gratuit pour votre site"
+            >
+              Demander un devis
+            </Button>
+            <a
+              href={`tel:${site.telephone}`}
+              class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-white/70 px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              title={`Appeler OcciCode au ${phoneDisplay}`}
+              aria-label={`Appeler OcciCode au ${phoneDisplay}`}
+            >
+              <Icon
+                name="mdi:phone-outline"
+                class="h-4 w-4 text-primary"
+                aria-hidden="true"
+              />
+              {phoneDisplay}
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-white/70 px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              title={`Envoyer un email à ${site.email}`}
+              aria-label={`Envoyer un email à ${site.email}`}
+            >
+              <Icon
+                name="mdi:email-outline"
+                class="h-4 w-4 text-primary"
+                aria-hidden="true"
+              />
+              <span class="break-all">{site.email}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-border bg-muted/60 p-6">
+          <h2 class="text-lg font-bold text-foreground">
+            Ce que votre site doit contenir
+          </h2>
+          <ul class="mt-4 space-y-3 text-sm text-muted-foreground">
+            {zone.points.map((point) => (
+              <li class="flex items-start gap-2">
+                <Icon
+                  name="mdi:check"
+                  class="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {nearby.length > 0 && (
+          <p class="text-sm text-muted-foreground">
+            <span class="font-semibold text-foreground">
+              {zone.nearbyLabel ?? `Autour de ${zone.name}`} :
+            </span>{" "}
+            <span set:html={nearbyHtml} />
+          </p>
+        )}
+      </aside>
+    </div>
+
+    <section class="mt-12" aria-labelledby="faq-zone">
+      <h2 id="faq-zone" class="text-2xl font-bold text-foreground md:text-3xl">
+        Questions fréquentes à {zone.name}
+      </h2>
+      <div class="glass-strong mt-6 rounded-3xl px-6">
+        {zone.faq.map((item) => (
+          <details class="group border-b border-border last:border-b-0">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-foreground [&::-webkit-details-marker]:hidden">
+              <span>{item.question}</span>
+              <Icon
+                name="mdi:chevron-down"
+                class="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <p class="max-w-3xl pb-4 text-pretty text-sm text-muted-foreground">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section
+      class="mt-12 border-t border-border pt-8"
+      aria-labelledby="liens-metiers"
+    >
+      <h2 id="liens-metiers" class="text-lg font-bold text-foreground">
+        Un site adapté à votre métier
+      </h2>
+      <ul class="mt-4 flex flex-wrap gap-3">
+        {metierPages.map((metier) => (
+          <li>
+            <a
+              href={`/site-internet-artisan/${metier.slug}`}
+              class="inline-flex min-h-11 items-center rounded-full border border-border bg-muted/60 px-4 text-sm text-foreground transition-colors hover:bg-muted hover:text-primary"
+              title={metier.linkLabel}
+            >
+              {metier.linkLabel}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-8" aria-labelledby="liens-zones">
+      <h2 id="liens-zones" class="text-lg font-bold text-foreground">
+        Autres zones d'intervention
+      </h2>
+      <ul class="mt-4 flex flex-wrap gap-3">
+        {relatedZones.map((item) => (
+          <li>
+            <a
+              href={`/creation-site-internet/${item.slug}`}
+              class="inline-flex min-h-11 items-center rounded-full border border-border bg-muted/60 px-4 text-sm text-foreground transition-colors hover:bg-muted hover:text-primary"
+              title={item.linkLabel}
+            >
+              {item.linkLabel}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</Layout>

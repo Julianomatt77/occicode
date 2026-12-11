@@ -1,0 +1,134 @@
+---
+import { Icon } from "astro-icon/components";
+import Layout from "@/layouts/Layout.astro";
+import Headline from "@/components/ui/Headline.astro";
+import { site } from "@/config/site";
+import { cityZones, territoryZones } from "@/config/local-pages";
+
+const allZones = [...cityZones, ...territoryZones];
+
+const metadata = {
+  title: "Création de site internet en Hérault et en Occitanie | OcciCode",
+  description:
+    "Pages locales d'OcciCode : création de site internet à Péret, Béziers, Pézenas, Clermont-l'Hérault, Montpellier, Sète, Agde, Lodève et Gignac.",
+  pageType: "CollectionPage" as const,
+  breadcrumbs: [
+    { name: "Création de site internet", path: "/creation-site-internet" },
+  ],
+  extra: [
+    {
+      "@type": "ItemList",
+      itemListElement: allZones.map((zone, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: zone.linkLabel,
+        url: `${site.canonical}/creation-site-internet/${zone.slug}`,
+      })),
+    },
+  ],
+};
+---
+
+<Layout {...metadata}>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
+    <nav aria-label="Fil d'Ariane" class="mb-8 text-sm text-muted-foreground">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a
+            href="/"
+            class="hover:text-primary hover:underline"
+            title="Accueil OcciCode"
+          >
+            Accueil
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-foreground">
+          Création de site internet
+        </li>
+      </ol>
+    </nav>
+
+    <Headline
+      tagline="Pages locales"
+      title="Création de site internet en Hérault et en Occitanie"
+      subtitle="Choisissez votre commune ou votre territoire. Chaque page présente le contexte local, les besoins des entreprises du secteur et les questions fréquentes."
+      titleAs="h1"
+    />
+
+    <section class="mt-10" aria-labelledby="zones-villes">
+      <h2
+        id="zones-villes"
+        class="text-2xl font-bold text-foreground md:text-3xl"
+      >
+        Villes
+      </h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {cityZones.map((zone) => (
+          <a
+            href={`/creation-site-internet/${zone.slug}`}
+            class="group flex min-h-11 flex-col rounded-3xl border border-border bg-muted/60 p-6 transition-colors hover:border-primary/40 hover:bg-muted"
+            title={zone.linkLabel}
+          >
+            <h3 class="text-lg font-bold text-foreground group-hover:text-primary">
+              {zone.name}
+            </h3>
+            <p class="mt-2 text-sm text-muted-foreground">{zone.tagline}</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              Voir la page
+              <Icon name="mdi:arrow-right" class="h-4 w-4" aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="zones-territoires">
+      <h2
+        id="zones-territoires"
+        class="text-2xl font-bold text-foreground md:text-3xl"
+      >
+        Département et région
+      </h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        {territoryZones.map((zone) => (
+          <a
+            href={`/creation-site-internet/${zone.slug}`}
+            class="group flex min-h-11 flex-col rounded-3xl border border-border bg-muted/60 p-6 transition-colors hover:border-primary/40 hover:bg-muted"
+            title={zone.linkLabel}
+          >
+            <h3 class="text-lg font-bold text-foreground group-hover:text-primary">
+              {zone.name}
+            </h3>
+            <p class="mt-2 text-sm text-muted-foreground">{zone.tagline}</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              Voir la page
+              <Icon name="mdi:arrow-right" class="h-4 w-4" aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section
+      class="mt-12 rounded-3xl border border-border bg-muted/60 p-6 md:p-8"
+      aria-labelledby="lien-metiers-index"
+    >
+      <h2 id="lien-metiers-index" class="text-xl font-bold text-foreground">
+        Vous cherchez une page par métier ?
+      </h2>
+      <p class="mt-2 text-sm text-muted-foreground">
+        Les pages métiers parlent des besoins propres aux paysagistes,
+        menuisiers, restaurateurs, plombiers et maçons.
+      </p>
+      <a
+        href="/site-internet-artisan"
+        class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        title="Voir les pages de sites internet par métier"
+      >
+        Voir les pages métiers
+        <Icon name="mdi:arrow-right" class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </section>
+  </section>
+</Layout>
